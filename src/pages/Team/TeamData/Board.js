@@ -19,8 +19,7 @@ export const teamBoard = [
         img: varun,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Leading strategic governance, mentorship initiatives, and student empowerment programs across campus.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Mr. Rohit Singh',
@@ -28,8 +27,7 @@ export const teamBoard = [
         img: rohit,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Focused on student mentorship, leadership excellence, and building industry-academia collaboration.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Mr. Utkarsh Singh',
@@ -37,8 +35,7 @@ export const teamBoard = [
         img: utkarsh,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Passionate about engineering innovation, community hackathons, and fostering technical talent.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Ms. Sakshi Verma',
@@ -46,8 +43,7 @@ export const teamBoard = [
         img: sakshi,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Dedicated to community outreach, career development sessions, and driving inclusive leadership.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Ms. Shruti Singh',
@@ -55,8 +51,7 @@ export const teamBoard = [
         img: shruti,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Managing community governance, student guidance initiatives, and organizing annual flagship summits.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Mr. Utkarsh Goel',
@@ -64,8 +59,7 @@ export const teamBoard = [
         img: utkarshG,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Driving technical workshops, competitive programming tracks, and open-source contributions.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Mr. Rohit Choudhary',
@@ -73,8 +67,7 @@ export const teamBoard = [
         img: rohitCH,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Steering organizational strategy, alumni network relationships, and career acceleration bootcamps.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Ms. Rashmi Singh',
@@ -82,8 +75,7 @@ export const teamBoard = [
         img: rashmi,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Coordinating high-impact student chapters, mentorship circles, and cross-domain collaborative projects.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Ms. Aarushi Rai',
@@ -91,8 +83,7 @@ export const teamBoard = [
         img: aarushi,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Engaging student innovators, orchestrating leadership talks, and cultivating creative growth pipelines.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Mr. Siddhant Singh',
@@ -100,8 +91,7 @@ export const teamBoard = [
         img: siddhant,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Guiding upcoming developers in full-stack architecture, research papers, and technical competitions.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Mr. Yash Suri',
@@ -109,8 +99,7 @@ export const teamBoard = [
         img: yashsuri,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Passionate about creative media, event branding, and elevating community engagement touchpoints.'
+        linkedin: 'https://www.linkedin.com'
     },
     {
         name: 'Ms. Vritti Mehrotra',
@@ -118,7 +107,6 @@ export const teamBoard = [
         img: vrittimehrotra,
         position: 'CEO',
         company: 'Google',
-        linkedin: 'https://www.linkedin.com',
-        bio: 'Directing community outreach programs, soft-skills bootcamps, and holistic student guidance.'
+        linkedin: 'https://www.linkedin.com'
     },
 ]

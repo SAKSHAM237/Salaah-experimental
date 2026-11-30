@@ -17,11 +17,10 @@ const LinkedInIcon = () => (
 );
 
 /* Shared detail fields rendered only when non-empty */
-const CardDetails = ({ company, position, linkedin, bio }) => (
+const CardDetails = ({ company, position, linkedin }) => (
   <>
     {hasText(company) && <div className="workplace-tag">@ {company}</div>}
     {hasText(position) && <div className="pos-detail">{position}</div>}
-    {hasText(bio) && <p className="card-bio">{bio}</p>}
     {hasText(linkedin) && (
       <a
         href={linkedin}
@@ -147,7 +146,6 @@ export const CardDesign1 = ({
   position,
   company,
   linkedin,
-  bio,
 }) => {
   return (
     <div className="cd1-card">
@@ -161,8 +159,11 @@ export const CardDesign1 = ({
       <div className="cd1-card-data">
         <div className="cd1-data-name">{name}</div>
         {hasText(company) && <div className="workplace-tag">@ {company}</div>}
-        {hasText(position) && <div className="pos-detail">{position}</div>}
-        {hasText(bio) && <p className="card-bio">{bio}</p>}
+        {hasText(position) ? (
+          <div className="pos-detail">{position}</div>
+        ) : (
+          hasText(title) && <div className="pos-detail">{title}</div>
+        )}
         {hasText(linkedin) && (
           <a
             href={linkedin}
@@ -188,7 +189,6 @@ export const CardDesign2 = ({
   position,
   company,
   linkedin,
-  bio,
   hue = 203,
 }) => {
   const [showInfo, setShowInfo] = useState(false);
@@ -241,7 +241,6 @@ export const CardDesign2 = ({
           company={company}
           position={position}
           linkedin={linkedin}
-          bio={bio}
         />
       </div>
     </div>
@@ -258,7 +257,6 @@ export const CardDesign3 = ({
   position,
   company,
   linkedin,
-  bio,
   hue = 116,
 }) => {
   return (
@@ -284,7 +282,6 @@ export const CardDesign3 = ({
           company={company}
           position={position}
           linkedin={linkedin}
-          bio={bio}
         />
       </div>
     </div>
@@ -301,7 +298,6 @@ export const CardDesign4 = ({
   position,
   company,
   linkedin,
-  bio,
 }) => {
   const [showInfo, setShowInfo] = useState(false);
 
@@ -346,7 +342,6 @@ export const CardDesign4 = ({
             company={company}
             position={position}
             linkedin={linkedin}
-            bio={bio}
           />
         </div>
       </div>
@@ -355,5 +350,5 @@ export const CardDesign4 = ({
 };
 
 /* ── Legacy default export kept for backward compatibility ── */
-const TeamCards = (props) => <Card11 {...props} />;
+const TeamCards = (props) => <CardDesign1 {...props} />;
 export default TeamCards;

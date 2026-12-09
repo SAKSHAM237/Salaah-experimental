@@ -1,5 +1,5 @@
 import React from "react";
-import { CardDesign1 } from "./TeamCards";
+import TeamCards from "./TeamCards";
 // import AnimatedCursor from "react-animated-cursor";
 import { motion } from 'framer-motion';
 import Footer from "../../components/Footer";
@@ -43,82 +43,68 @@ const Team = () => {
               Behind the Scenes
             </h1>
           </div>
-          {/* Salaah Heads */}
           <div id="team-section">
             <h1 className="team_headline Regular">Salaah Heads</h1>
             <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid">
-                {teamHeads.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+                {/* {teamHeads.map(({ name, title, img }) => {
+                  return <TeamCards name={name} title={title} img={img} loading="lazy" />;
+                })} */}
+                {teamHeads.map((member, index) => (
+                  <TeamCards key={member.name || index} {...member} />
+                ))}
               </div>
             </div>
           </div>
-
-          {/* Board of Governance */}
           <div id="team-section">
             <h1 className="team_headline Regular">Board of Governance</h1>
             <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid">
-                {teamBoard.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+                {/* {teamBoard.map(({ name, title, img }) => {
+                  return <TeamCards name={name} title={title} img={img} loading="lazy" />;
+                })} */}
+                {teamBoard.map((member, index) => (
+                  <TeamCards key={member.name || index} {...member} />
+                ))}
               </div>
             </div>
           </div>
-
-          {/* Mentor Mentee Board */}
           <div id="team-section">
             <h1 className="team_headline Regular">Mentor Mentee Board</h1>
             <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid">
-                {mentors.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+                {/* {mentors.map(({ name, title, img }) => {
+                  return <TeamCards name={name} title={title} img={img} loading="lazy" />;
+                })} */}
+                {mentors.map((member, index) => (
+                  <TeamCards key={member.name || index} {...member} />
+                ))}
               </div>
             </div>
           </div>
-
-          {/* Executives */}
           <div id="team-section">
             <h1 className="team_headline Regular">Executives</h1>
             <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid">
-                {teamExec.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+                {/* {teamExec.map(({ name, title, img }) => {
+                  return <TeamCards name={name} title={title} img={img} loading="lazy" />;
+                })} */}
+                {teamExec.map((member, index) => (
+                  <TeamCards key={member.name || index} {...member} />
+                ))}
               </div>
             </div>
           </div>
-
-          {/* Leads */}
           <div id="team-section">
             <h1 className="team_headline Regular">Leads</h1>
             <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid">
-                {teamLeads.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+                {/* {teamLeads.map(({ name, title, img }) => {
+                  return <TeamCards name={name} title={title} img={img} loading="lazy" />;
+                })} */}
+                {teamLeads.map((member, index) => (
+                  <TeamCards key={member.name || index} {...member} />
+                ))}
               </div>
             </div>
           </div>
@@ -126,30 +112,28 @@ const Team = () => {
             <h1 className="team_headline Regular">Mentors & Members</h1>
             <div style={{ marginBottom: "7rem", marginTop: "3rem" }}>
               <div className="teamCard_grid">
-                {teamMentors.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+                {/* {teamMentors.map(({ name, title }) => {
+                  return <TeamList name={name} title={title} />;
+                })} */}
+                {teamMentors.map(({ name, title }, index) => (
+                  <TeamList key={name || index} name={name} title={title} />
+                ))}
               </div>
             </div>
           </div>
           <div id="team-section">
-            <h1 className="team_headline Regular">Working Committee</h1>
-            <div style={{ marginBottom: "7rem", marginTop: "3rem" }}>
-              <div className="teamCard_grid">
-                {teamWorking.map((member, i) =>
-                  member.img ? (
-                    <CardDesign1 key={i} {...member} />
-                  ) : (
-                    <TeamList key={i} name={member.name} title={member.title} />
-                  )
-                )}
+              <h1 className="team_headline Regular">Working Committee</h1>
+              <div style={{ marginBottom: "7rem",marginTop: "3rem" }}>
+                <div className="teamCard_grid">
+                  {/* {teamWorking.map(({ name, title }) => {
+                    return <TeamList name={name} title={title} />;
+                  })} */}
+                  {teamWorking.map(({ name, title }, index) => (
+                    <TeamList key={name || index} name={name} title={title} />
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>            
+            </div>            
         </div>
         <Footer />
       </motion.div>

@@ -23,7 +23,7 @@ export const teamHeads = [
     name: "Mr. Prabhat Singh",
     title: "Salaah Faculty Head & HOD CSDS",
     company: "ABES Engineering College",
-    position: "HOD – CSE (Data Science) & Associate Professor",
+    position: "Head of Department – CSE (Data Science), Associate Professor, Chairman Technical Clubs, and Coordinator Training and Placement",
     linkedin: "https://www.linkedin.com/in/prabhat-singh-1a72a0148/",
     img: prabhat,
   },

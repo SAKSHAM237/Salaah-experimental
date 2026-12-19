@@ -18,7 +18,7 @@ export const teamExec = [
     title: null,
     company: null,
     position: null,
-    linkedin: "https://www.linkedin.com/in/ashish-gupta-1a738a315",
+    linkedin: "https://www.linkedin.com/in/ashishgupta2601/",
     img: ashish,
   },
   {
@@ -34,7 +34,7 @@ export const teamExec = [
     title: null,
     company: null,
     position: null,
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/priyanshg5/",
     img: priyansh,
   },
   {
@@ -42,7 +42,7 @@ export const teamExec = [
     title: null,
     company: null,
     position: null,
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/yashaskar-srivastava-b32103326/",
     img: yashashkar,
   },
 ];

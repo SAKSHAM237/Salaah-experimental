@@ -31,7 +31,7 @@ export const teamLeads = [
     title: "Social Media & Marketing",
     company: null,
     position: null,
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/anshitavarshney/",
     img: anshita,
   },
   {
@@ -48,7 +48,7 @@ export const teamLeads = [
     title: "Content & Documentation",
     company: null,
     position: null,
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/anshikachoudharydataanalyst/",
     img: anshika,
   },
   // Outreach

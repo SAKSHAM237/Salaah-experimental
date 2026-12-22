@@ -239,10 +239,103 @@
   }
 }
 
+.teamCard__article--compact {
+  height: auto;
+  min-height: 9.5rem;
+  margin-bottom: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #171c26 0%, #11151d 100%);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.teamCard__article--compact:hover,
+.teamCard__article--compact:focus-within {
+  border-color: rgba(10, 102, 194, 0.65);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+}
+
+.teamCard__compactBody {
+  height: 100%;
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.teamCard__compactName {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+  user-select: text;
+}
+
+.teamCard__compactTitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.teamCard__compactAction {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(6px);
+  transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.28s ease;
+}
+
+.teamCard__article--compact:hover .teamCard__compactAction,
+.teamCard__article--compact:focus-within .teamCard__compactAction {
+  max-height: 3.5rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.teamCard__connectBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.65rem;
+  background-color: #0a66c2;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.teamCard__connectBtn:hover {
+  background-color: #084e96;
+}
+
+.teamCard__connectBtn:active {
+  transform: scale(0.98);
+}
+
+.teamCard__connectDisabled {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
 @media screen and (max-width: 550px) {
-  .teamCard__article {
+  .teamCard__article:not(.teamCard__article--compact) {
     width: 72vw;
     max-width: 17rem;
     height: 22rem;
+  }
+
+  .teamCard__article--compact {
+    width: 72vw;
+    max-width: 17rem;
   }
 }

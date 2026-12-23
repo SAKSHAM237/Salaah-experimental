@@ -36,7 +36,7 @@ import Kanishk from "../../../assets/team/Kanishk-Sharma.jpg";
 import Ananya from "../../../assets/team/Ananya-Chaturvedi.jpg";
 import Parv from "../../../assets/team/Parv-Chaudhary.jpeg";
 import Preetam from "../../../assets/team/Preetam-Roy.jpg";
-import Priyanshu from "../../../assets/team/Priyanshu-Jha.jpg";
+import Priyanshu from "../../../assets/team/Priyanshu-Jha.jpeg";
 import hariom from "../../../assets/team/Hariom-Buchasia.jpeg";
 import nazia from "../../../assets/team/Nazia-Bano.jpeg";
 import saumya from "../../../assets/team/saumya.jpeg";

@@ -322,11 +322,6 @@
   height: 0.875rem;
 }
 
-.teamCard__style2-li--muted {
-  color: #64748b;
-  font-weight: 500;
-}
-
 .teamCard__style2:hover,
 .teamCard__style2:focus-visible {
   background: #161923;

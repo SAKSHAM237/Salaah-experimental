@@ -239,103 +239,112 @@
   }
 }
 
-.teamCard__article--compact {
-  height: auto;
-  min-height: 9.5rem;
-  margin-bottom: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, #171c26 0%, #11151d 100%);
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.teamCard__article--compact:hover,
-.teamCard__article--compact:focus-within {
-  border-color: rgba(10, 102, 194, 0.65);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
-}
-
-.teamCard__compactBody {
-  height: 100%;
-  padding: 1.1rem 1.15rem;
+/* Style 02: Left Accent Border Reveal (photo-less cards) */
+.teamCard__style2 {
+  position: relative;
+  width: 100%;
+  min-height: 7.25rem;
+  border-radius: 0.75rem;
+  background: #11131a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.25rem 1.35rem 1.25rem 1.55rem;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: 1rem;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.teamCard__compactName {
+.teamCard__style2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #0a66c2;
+  transform: scaleY(0.28);
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease;
+}
+
+.teamCard__style2--noLink::before {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+.teamCard__style2-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.teamCard__style2-name {
   margin: 0;
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   color: #f8fafc;
   line-height: 1.3;
   user-select: text;
 }
 
-.teamCard__compactTitle {
-  margin: 0.3rem 0 0;
+.teamCard__style2-dept {
+  margin: 0.2rem 0 0;
   font-size: 0.8rem;
   color: #94a3b8;
   line-height: 1.35;
 }
 
-.teamCard__compactAction {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform: translateY(6px);
-  transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.28s ease;
-}
-
-.teamCard__article--compact:hover .teamCard__compactAction,
-.teamCard__article--compact:focus-within .teamCard__compactAction {
-  max-height: 3.5rem;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.teamCard__connectBtn {
+.teamCard__style2-li {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  width: 100%;
-  padding: 0.55rem 0.9rem;
-  border-radius: 0.65rem;
-  background-color: #0a66c2;
-  color: #ffffff;
-  font-size: 0.82rem;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  font-size: 0.78rem;
   font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  color: #60a5fa;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
 }
 
-.teamCard__connectBtn:hover {
-  background-color: #084e96;
-}
-
-.teamCard__connectBtn:active {
-  transform: scale(0.98);
-}
-
-.teamCard__connectDisabled {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.75rem;
+.teamCard__style2-li--muted {
   color: #64748b;
+  font-weight: 500;
+}
+
+.teamCard__style2:hover,
+.teamCard__style2:focus-visible {
+  background: #161923;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.teamCard__style2:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.teamCard__style2:hover::before,
+.teamCard__style2:focus-visible::before {
+  transform: scaleY(1);
+  width: 4px;
+}
+
+.teamCard__style2:hover .teamCard__style2-li,
+.teamCard__style2:focus-visible .teamCard__style2-li {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 @media screen and (max-width: 550px) {
-  .teamCard__article:not(.teamCard__article--compact) {
+  .teamCard__article {
     width: 72vw;
     max-width: 17rem;
     height: 22rem;
-  }
-
-  .teamCard__article--compact {
-    width: 72vw;
-    max-width: 17rem;
   }
 }

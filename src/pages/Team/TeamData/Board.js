@@ -15,17 +15,11 @@ export const teamBoard = [
   {
     name: "Mr. Varun Rana",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
-    linkedin: null,
     img: varun,
   },
   {
     name: "Mr. Rohit Singh",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
-    linkedin: null,
     img: rohit,
   },
   {
@@ -47,8 +41,6 @@ export const teamBoard = [
   {
     name: "Ms. Shruti Singh",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/shruti-singh-4372a61a1/",
     img: shruti,
   },
@@ -71,9 +63,6 @@ export const teamBoard = [
   {
     name: "Ms. Rashmi Singh",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
-    linkedin: null,
     img: rashmi,
   },
   {
@@ -87,25 +76,16 @@ export const teamBoard = [
   {
     name: "Mr. Siddhant Singh",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
-    linkedin: null,
     img: siddhant,
   },
   {
     name: "Mr. Yash Suri",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
-    linkedin: null,
     img: yashsuri,
   },
   {
     name: "Ms. Vritti Mehrotra",
     title: "Salaah Governing Committee",
-    company: null,
-    position: null,
-    linkedin: null,
     img: vrittimehrotra,
   },
 ];

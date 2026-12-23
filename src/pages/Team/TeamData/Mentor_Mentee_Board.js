@@ -45,7 +45,6 @@ import vineet from "../../../assets/team/Vineet-Pathak.jpg";
 export const mentors = [
   {
     name: "Mr. Aryan Porwal",
-    title: null,
     company: "Tech Mahindra (Project at Veolia)",
     position: "Associate Software Engineer / Backend Developer",
     linkedin: "https://www.linkedin.com/in/porwalaryan/",
@@ -53,15 +52,10 @@ export const mentors = [
   },
   {
     name: "Mr. Ayush Tyagi",
-    title: null,
-    company: null,
-    position: null,
-    linkedin: null,
     img: ayushT,
   },
   {
     name: "Ms. Darshika Gupta",
-    title: null,
     company: "Veersa Technologies",
     position: "Software Engineer",
     linkedin: "https://www.linkedin.com/in/darshika-gupta-7080a7217/",
@@ -69,7 +63,6 @@ export const mentors = [
   },
   {
     name: "Mr. Poras Saini",
-    title: null,
     company: "UltraViolet Cyber",
     position: "Offensive Security Services Consultant",
     linkedin: "https://www.linkedin.com/in/poras-saini/",
@@ -77,7 +70,6 @@ export const mentors = [
   },
   {
     name: "Ms. Anshika Chauhan",
-    title: null,
     company: "Sonova Group",
     position: "Working Student - Artificial Intelligence",
     linkedin: "https://www.linkedin.com/in/anshikachauhanin/",
@@ -85,7 +77,6 @@ export const mentors = [
   },
   {
     name: "Mr. Amar Jyoti",
-    title: null,
     company: "M/S Shadow Solutions / Tracerz",
     position: "Full Stack Engineer / Full Stack Engineer Intern",
     linkedin: "https://www.linkedin.com/in/amarjyothi/",
@@ -93,15 +84,11 @@ export const mentors = [
   },
   {
     name: "Ms. Bhoomi",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/bhoomi-168b6a201/",
     img: bhoomi,
   },
   {
     name: "Mr. Saurabh Srivastava",
-    title: null,
     company: "Elysion Softwares Private Limited",
     position: "Software Engineer",
     linkedin: "https://www.linkedin.com/in/saurabh-srivastava-714818202/",
@@ -109,7 +96,6 @@ export const mentors = [
   },
   {
     name: "Mr. Keshav Jha",
-    title: null,
     company: "Clearpack Group",
     position: "Robotics Engineer",
     linkedin: "https://www.linkedin.com/in/keshav-jha-330776215/",
@@ -117,7 +103,6 @@ export const mentors = [
   },
   {
     name: "Ms. Injila Ali",
-    title: null,
     company: "Tata Consultancy Services",
     position: "Product Engineer",
     linkedin: "https://www.linkedin.com/in/injila-ali-56b64a22a/",
@@ -125,7 +110,6 @@ export const mentors = [
   },
   {
     name: "Mr. Gaurav Gulati",
-    title: null,
     company: "Malakas Electronics",
     position: "Embedded Engineer",
     linkedin: "https://www.linkedin.com/in/gaurav-gulati-556161179/",
@@ -133,7 +117,6 @@ export const mentors = [
   },
   {
     name: "Mr. Shrey Vashistha",
-    title: null,
     company: "NTF (India) Pvt. Ltd.",
     position: "Engineer",
     linkedin: "https://www.linkedin.com/in/shrey-vashistha-653558205/",
@@ -141,7 +124,6 @@ export const mentors = [
   },
   {
     name: "Mr. Ayush Malik",
-    title: null,
     company: "Tasknova Solutions Private Limited",
     position: "Talent Acquisition Associate",
     linkedin: "https://www.linkedin.com/in/iamayushmalik/",
@@ -149,15 +131,11 @@ export const mentors = [
   },
   {
     name: "Mr. Naman Goel",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/namangoel841/",
     img: Naman,
   },
   {
     name: "Mr. Parth Singhal",
-    title: null,
     company: "FusionHawk",
     position: "Software Engineer",
     linkedin: "https://www.linkedin.com/in/dev-parth23/",
@@ -165,7 +143,6 @@ export const mentors = [
   },
   {
     name: "Ms. Kavya Tyagi",
-    title: null,
     company: "Accenture",
     position: "Associate Software Engineer",
     linkedin: "https://www.linkedin.com/in/kavya-tyagi-17kt01/",
@@ -173,7 +150,6 @@ export const mentors = [
   },
   {
     name: "Mr. Harshit Singh Mahara",
-    title: null,
     company: "Jaypee Brothers Medical Publishers Pvt. Ltd.",
     position: "Software Engineer",
     linkedin: "https://www.linkedin.com/in/harshit-singh-mahara/",
@@ -181,31 +157,21 @@ export const mentors = [
   },
   {
     name: "Ms. Tanisha Bhatt",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/tanisha-bhatt-6b59b422b/",
     img: Tanisha,
   },
   {
     name: "Ms. Tanya Srivastava",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/tanya-srivastava2025/",
     img: tanya,
   },
   {
     name: "Mr. Faraz Hafeez",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/faraz-hafeez-99703b224/",
     img: faraz,
   },
   {
     name: "Ms. Khushi Chaudhary",
-    title: null,
     company: "HCLTech",
     position: "GET (Graduate Engineer Trainee)",
     linkedin: "https://www.linkedin.com/in/khushi-chaudhary-87b8b7231/",
@@ -213,7 +179,6 @@ export const mentors = [
   },
   {
     name: "Mr. Ish Purwar",
-    title: null,
     company: "Capgemini",
     position: "Java Full Stack Developer",
     linkedin: "https://www.linkedin.com/in/ish-purwar/",
@@ -221,15 +186,10 @@ export const mentors = [
   },
   {
     name: "Mr. Vivek Kumar Tiwari",
-    title: null,
-    company: null,
-    position: null,
-    linkedin: null,
     img: vivek,
   },
   {
     name: "Mr. Utkarsh Sharma",
-    title: null,
     company: "EXL",
     position: "Reporting Analyst",
     linkedin: "https://www.linkedin.com/in/utkarsh-sharma-14ab86219/",
@@ -237,7 +197,6 @@ export const mentors = [
   },
   {
     name: "Ms. Tashvi Chaudhary",
-    title: null,
     company: "HCLTech",
     position: "Software Engineer",
     linkedin: "https://www.linkedin.com/in/tashvi-chaudhary-179115261/",
@@ -245,23 +204,16 @@ export const mentors = [
   },
   {
     name: "Mr. Divyam Kumar",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/divyam-kumar-here/",
     img: Divyam,
   },
   {
     name: "Ms. Anshika Verma",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/anshika-verma-5842b7261/",
     img: Anshika,
   },
   {
     name: "Mr. Utkarsh Kumar",
-    title: null,
     company: "Wipro",
     position: "Project Engineer (VLSI-DFT Department)",
     linkedin: "https://www.linkedin.com/in/utkarsh-kumar-440249302/",
@@ -269,23 +221,16 @@ export const mentors = [
   },
   {
     name: "Mr. Saurabh Agrawal",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/saurabh-agrawal-671067258/",
     img: saurabh_agarwal,
   },
   {
     name: "Mr. Vijit Verma",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/vijit-verma-9b4b63259/",
     img: vijit,
   },
   {
     name: "Mr. Mayank Srivastava",
-    title: null,
     company: "DistrictD",
     position: "Software Engineer",
     linkedin: "https://www.linkedin.com/in/mayank-srivastava-2b1067247/",
@@ -293,7 +238,6 @@ export const mentors = [
   },
   {
     name: "Mr. Bhaskar Singh",
-    title: null,
     company: "Ksolves India Limited",
     position: "Software Engineer Intern (Junior Software Engineer)",
     linkedin: "https://www.linkedin.com/in/bhaskar-singh-3820b3275/",
@@ -301,56 +245,36 @@ export const mentors = [
   },
   {
     name: "Ms. Shruti Mohanty",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/mohantyshruti/",
     img: shruti,
   },
   {
     name: "Ms. Prachi Singh",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/prachi-singh-9b6517283/",
     img: prachi,
   },
-  // mentors-2026-27
   {
     name: "Ms. Ananya Chaturvedi",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/ananya-chaturvedi-15a0b7314/",
     img: Ananya,
   },
   {
     name: "Ms. Saumya",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/saumya-a3938a296/",
     img: saumya,
   },
   {
     name: "Ms. Nazia Bano",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/nazia-sheikh-19223b311/",
     img: nazia,
   },
   {
     name: "Mr. Vineet Pathak",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/vineet-pathak08/",
     img: vineet,
   },
   {
     name: "Mr. Hariom Buchasia",
-    title: null,
     company: "AD AUTOMATOS",
     position: "Automation Engineer",
     linkedin: "https://www.linkedin.com/in/hariombuchasia/",
@@ -358,15 +282,11 @@ export const mentors = [
   },
   {
     name: "Mr. Kanishk Sharma",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/kanishk-sharma-b6062633b/",
     img: Kanishk,
   },
   {
     name: "Mr. Priyanshu Jha",
-    title: null,
     company: "Jaypee Brothers Medical Publishers Pvt. Ltd.",
     position: "Software Engineer Intern",
     linkedin: "https://www.linkedin.com/in/priyanshujha971/",
@@ -374,17 +294,11 @@ export const mentors = [
   },
   {
     name: "Mr. Preetam Ray",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/preetamray16/",
     img: Preetam,
   },
   {
     name: "Mr. Parv Chaudhary",
-    title: null,
-    company: null,
-    position: null,
     linkedin: "https://www.linkedin.com/in/parv-chaudhary-6690pc/",
     img: Parv,
   },

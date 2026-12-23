@@ -88,7 +88,7 @@ const Team = () => {
 
           <div id="team-section">
             <h1 className="team_headline Regular">Mentors & Members</h1>
-            <div style={{ marginBottom: "7rem", marginTop: "3rem" }}>
+            <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid teamCard_grid--compact">
                 {teamMentors.map((member, index) => (
                   <TeamCards key={member.name || index} {...member} />
@@ -99,7 +99,7 @@ const Team = () => {
 
           <div id="team-section">
             <h1 className="team_headline Regular">Working Committee</h1>
-            <div style={{ marginBottom: "7rem", marginTop: "3rem" }}>
+            <div style={{ marginBottom: "7rem" }}>
               <div className="teamCard_grid teamCard_grid--compact">
                 {teamWorking.map((member, index) => (
                   <TeamCards key={member.name || index} {...member} />

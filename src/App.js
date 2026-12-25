@@ -18,6 +18,7 @@ import SalaahIntro from "./intro/salaah-intro/SalaahIntro.jsx";
 
 
 function App() {
+  const [isHome] = useState(() => window.location.pathname === "/");
   const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
@@ -35,7 +36,13 @@ function App() {
 
   return (
     <div className="App">
-      {showIntro && <SalaahIntro onDone={() => setShowIntro(false)} />}
+      {showIntro && (
+        <SalaahIntro
+          onDone={() => setShowIntro(false)}
+          endFrame={isHome ? 210 : 156}
+          zoomPerFrame={isHome ? 0.00052 : 0.00068}
+        />
+      )}
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<Home />} />

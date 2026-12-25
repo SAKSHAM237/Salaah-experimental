@@ -4,13 +4,13 @@ window.SALAAH_ART.sound="data:audio/mpeg;base64,SUQzBAAAAAABAFRYWFgAAAASAAADbWFq
 (() => {
 const CONFIG = {
   speed: 1,                 // 1 = video speed
-  endFrame: 108,            // leaves here (video ran to 120)
-  fadeMs: 600,
+  endFrame: 156,            // holds completed logo longer (~6.5s before fade)
+  fadeMs: 900,
   background: "#000",
   light: "255,220,60",      // r,g,b of the travelling light (warm yellow)
   glowCore: 4,              // Gaussian sigma of the hot centre
   glowHalo: 9,              // radius of the inverse-square halo
-  zoomPerFrame: 0.000877,   // camera dolly-out measured from the video
+  zoomPerFrame: 0.00068,    // smooth dolly-out spread across the extended length
   sound: true,              // true = music from the video, false = silent, or a URL
   volume: 1,                // 0 to 1
   askForClick: false,       // never show a prompt button; play sound automatically
@@ -73,19 +73,17 @@ function play(opts = {}) {
   root.style.cssText = `position:fixed;inset:0;z-index:99999;background:${cfg.background};transition:opacity ${cfg.fadeMs}ms;touch-action:none;overscroll-behavior:none`;
   root.setAttribute("role","dialog"); root.setAttribute("aria-label","ABES, सलाह, The Mentor Community");
   const view = canvas(1,1); view.style.cssText = "width:100%;height:100%;display:block";
-  const skip = document.createElement("button"); skip.textContent = "Skip intro";
-  skip.style.cssText = `display:inline-flex;align-items:center;justify-content:center;position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:8px 16px;background:transparent;color:#bbb;border:1px solid #555;border-radius:4px;cursor:pointer;font:14px system-ui;letter-spacing:normal;opacity:${cfg.skipSplash ? 1 : 0};pointer-events:${cfg.skipSplash ? "auto" : "none"};transition:opacity 300ms ease`;
   const splash = document.createElement("div");
-  splash.style.cssText = `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:${cfg.background};transition:opacity 350ms ease,transform 350ms ease;z-index:2;padding:24px`;
+  splash.style.cssText = `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:${cfg.background};transition:opacity 350ms ease,transform 350ms ease;z-index:2;padding:24px;text-align:center`;
   const eyebrow = document.createElement("div");
   eyebrow.textContent = "SALAAH";
-  eyebrow.style.cssText = "font:600 12px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.42em;text-indent:0.42em;color:rgba(255,255,255,0.55);text-transform:uppercase";
+  eyebrow.style.cssText = "font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:clamp(3.4rem,12vw,7.6rem);font-weight:600;line-height:1;letter-spacing:0.2em;text-indent:0.2em;color:#fff;text-transform:uppercase";
   const enter = document.createElement("button");
   enter.type = "button";
-  enter.setAttribute("aria-label", "Enter Salaah with sound");
-  enter.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 38px;background:transparent;color:#fff;border:1px solid rgba(188,168,214,0.55);border-radius:999px;cursor:pointer;font:500 14px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.26em;text-indent:0.26em;text-transform:uppercase;box-shadow:0 0 0 rgba(188,168,214,0);transition:background 250ms ease,border-color 250ms ease,box-shadow 250ms ease,transform 200ms ease;outline:none";
+  enter.setAttribute("aria-label", "Become Professional - Enter Salaah with sound");
+  enter.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 34px;background:transparent;color:#fff;border:1px solid rgba(188,168,214,0.55);border-radius:999px;cursor:pointer;font:500 13px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.18em;text-indent:0.18em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 rgba(188,168,214,0);transition:background 250ms ease,border-color 250ms ease,box-shadow 250ms ease,transform 200ms ease;outline:none";
   const enterLabel = document.createElement("span");
-  enterLabel.textContent = "Enter";
+  enterLabel.textContent = "Become Professional";
   enterLabel.style.cssText = "transform:none;transition:none";
   enter.append(enterLabel);
   enter.onmouseenter = () => { enter.style.background = "rgba(188,168,214,0.12)"; enter.style.borderColor = "#BCA8D6"; enter.style.boxShadow = "0 0 28px rgba(188,168,214,0.28)"; };
@@ -94,11 +92,8 @@ function play(opts = {}) {
   enter.onmouseup = () => { enter.style.transform = "scale(1)"; };
   enter.onfocus = () => { enter.style.borderColor = "#BCA8D6"; enter.style.boxShadow = "0 0 24px rgba(188,168,214,0.25)"; };
   enter.onblur = () => { enter.style.borderColor = "rgba(188,168,214,0.55)"; enter.style.boxShadow = "0 0 0 rgba(188,168,214,0)"; };
-  const hint = document.createElement("div");
-  hint.textContent = "Best experienced with sound";
-  hint.style.cssText = "font:400 12px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.08em;color:rgba(255,255,255,0.38)";
-  splash.append(eyebrow, enter, hint);
-  root.append(view, skip, splash); (opts.parent || document.body).append(root);
+  splash.append(eyebrow, enter);
+  root.append(view, splash); (opts.parent || document.body).append(root);
   if (opts.freeze != null || cfg.skipSplash) splash.remove();
   else enter.focus({ preventScroll: true });
   const prevHtmlOverflow = document.documentElement.style.overflow;
@@ -120,19 +115,76 @@ function play(opts = {}) {
   };
   lockScroll();
   let raf, timer, fade, splashTimer, dead = false, finished = false, started = Boolean(cfg.skipSplash), ready = false, startFn = null;
+  let audioCtx = null, masterGain = null;
   const src = cfg.sound === true ? art.sound : cfg.sound, audio = src ? new Audio(src) : null;
   if (audio) { audio.preload = "auto"; audio.volume = clamp(cfg.volume); audio.defaultPlaybackRate = audio.playbackRate = cfg.speed; }
-  const destroy = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearTimeout(splashTimer); clearInterval(fade); audio?.pause(); unlockScroll(); root.remove(); };
+  const setupAudioTail = () => {
+    if (!audio || audioCtx) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const source = audioCtx.createMediaElementSource(audio);
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 1;
+      source.connect(masterGain);
+
+      // Gentle low-passed feedback delay tail scaled to endFrame so the final chord rings out through the full intro
+      const extended = cfg.endFrame > 160;
+      const wet = audioCtx.createGain();
+      wet.gain.value = extended ? 0.34 : 0.28;
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = extended ? 2400 : 2200;
+      const d1 = audioCtx.createDelay(1.0);
+      d1.delayTime.value = 0.36;
+      const f1 = audioCtx.createGain();
+      f1.gain.value = extended ? 0.68 : 0.56;
+      const d2 = audioCtx.createDelay(1.0);
+      d2.delayTime.value = 0.54;
+      const f2 = audioCtx.createGain();
+      f2.gain.value = extended ? 0.64 : 0.50;
+
+      source.connect(lp);
+      lp.connect(d1);
+      d1.connect(f1);
+      f1.connect(d1);
+      d1.connect(wet);
+      lp.connect(d2);
+      d2.connect(f2);
+      f2.connect(d2);
+      d2.connect(wet);
+      wet.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    } catch {
+      audioCtx = null;
+      masterGain = null;
+    }
+  };
+  const destroy = () => {
+    dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearTimeout(splashTimer); clearInterval(fade);
+    audio?.pause();
+    if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; masterGain = null; }
+    unlockScroll(); root.remove();
+  };
   const finish = () => { if (finished) return; finished = true; splash.remove(); root.style.opacity = 0; root.style.pointerEvents = "none";
     resetScroll(); unlockScroll();
-    if (audio) fade = setInterval(() => { audio.volume = Math.max(0, Math.min(1, audio.volume - cfg.volume/8)); }, cfg.fadeMs/9);
+    if (audioCtx && masterGain) {
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(0, now + cfg.fadeMs / 1000);
+    } else if (audio) {
+      fade = setInterval(() => { audio.volume = Math.max(0, Math.min(1, audio.volume - cfg.volume/12)); }, cfg.fadeMs/13);
+    }
     timer = setTimeout(() => { destroy(); opts.onDone?.(); }, cfg.fadeMs); };
-  skip.onclick = finish;
   enter.onclick = () => {
     if (started || dead || finished) return;
     started = true;
-    // Call audio.play() synchronously inside the user gesture for iOS Safari / mobile Chrome
+    // Call audio.play() & setupAudioTail() synchronously inside the user gesture for iOS Safari / mobile Chrome
     if (audio) {
+      setupAudioTail();
       audio.currentTime = 0;
       audio.play().then(() => { if (dead || finished) audio.pause(); }).catch(() => {});
     }
@@ -140,8 +192,6 @@ function play(opts = {}) {
     splash.style.transform = "scale(0.96)";
     splash.style.pointerEvents = "none";
     splashTimer = setTimeout(() => splash.remove(), 360);
-    skip.style.opacity = 1;
-    skip.style.pointerEvents = "auto";
     if (ready && startFn) startFn();
   };
 
@@ -183,7 +233,7 @@ function play(opts = {}) {
       if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
       g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation = "source-over";
       g.fillStyle = cfg.background; g.fillRect(0,0,W,H);
-      const k = Math.min(W/900, H/520, 1.7*dpr), z = calm ? 1 : 1 + Math.max(0,120-f)*cfg.zoomPerFrame;
+      const k = Math.min(W/900, H/520, 1.7*dpr), z = calm ? 1 : 1 + Math.max(0,cfg.endFrame-f)*cfg.zoomPerFrame;
       g.translate(W/2, H/2); g.scale(k,k); g.translate(-594,-390);       // centre the logo
       g.translate(640,360); g.scale(z,z); g.translate(-640,-360);        // camera
 
@@ -228,7 +278,7 @@ function play(opts = {}) {
     let last, f = 1;
     const tick = t => {
       f += Math.min(t - (last ?? t), 50)/1000*24*cfg.speed; last = t; // a busy page cannot skip ahead
-      if (audio && !audio.paused && Math.abs(audio.currentTime - (f-1)/24) > .25) audio.currentTime = (f-1)/24; // sound follows picture
+      if (audio && !audio.paused && !audio.ended && Math.abs(audio.currentTime - (f-1)/24) > .25) audio.currentTime = (f-1)/24; // sound follows picture
       draw(f);
       if (f >= cfg.endFrame) finish();
       if (!dead) raf = requestAnimationFrame(tick);

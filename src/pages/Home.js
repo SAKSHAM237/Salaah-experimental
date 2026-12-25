@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar.jsx';
 import Hero from '../components/Hero';
 import Footer from '../components/Footer';
@@ -16,6 +16,19 @@ import SalaahIntro from '../intro/salaah-intro/SalaahIntro.jsx';
 const Home = () => {
 
   const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    const prevRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    return () => {
+      window.history.scrollRestoration = prevRestoration;
+    };
+  }, []);
   
   return (
     <>

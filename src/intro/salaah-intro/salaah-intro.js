@@ -13,7 +13,7 @@ const CONFIG = {
   zoomPerFrame: 0.000877,   // camera dolly-out measured from the video
   sound: true,              // true = music from the video, false = silent, or a URL
   volume: 1,                // 0 to 1
-  askForClick: true,        // when sound is blocked: true = show a button, false = play silently
+  askForClick: false,       // never show a prompt button; play sound automatically
   tagline: null,            // null = original lettering, or "Your own text"
 };
 // [frame, x, y] keyframes, tracked from the video
@@ -78,7 +78,7 @@ function play(opts = {}) {
   const prevHtmlOverflow = document.documentElement.style.overflow;
   const prevBodyOverflow = document.body.style.overflow;
   const prevOverscroll = document.documentElement.style.overscrollBehavior;
-  let unlocked = false, enterBtn = null;
+  let unlocked = false;
   const lockScroll = () => {
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
@@ -93,11 +93,17 @@ function play(opts = {}) {
     document.documentElement.style.overscrollBehavior = prevOverscroll;
   };
   lockScroll();
-  let raf, timer, fade, dead = false, finished = false;
+  let raf, timer, fade, dead = false, finished = false, unlockAudio = null;
+  const removeUnlock = () => {
+    if (!unlockAudio) return;
+    window.removeEventListener("pointerdown", unlockAudio);
+    window.removeEventListener("keydown", unlockAudio);
+    unlockAudio = null;
+  };
   const src = cfg.sound === true ? art.sound : cfg.sound, audio = src ? new Audio(src) : null;
   if (audio) { audio.preload = "auto"; audio.volume = clamp(cfg.volume); audio.defaultPlaybackRate = audio.playbackRate = cfg.speed; }
-  const destroy = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearInterval(fade); audio?.pause(); unlockScroll(); root.remove(); };
-  const finish = () => { if (finished) return; finished = true; enterBtn?.remove(); root.style.opacity = 0; root.style.pointerEvents = "none";
+  const destroy = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearInterval(fade); removeUnlock(); audio?.pause(); unlockScroll(); root.remove(); };
+  const finish = () => { if (finished) return; finished = true; removeUnlock(); root.style.opacity = 0; root.style.pointerEvents = "none";
     resetScroll(); unlockScroll();
     if (audio) fade = setInterval(() => { audio.volume = Math.max(0, Math.min(1, audio.volume - cfg.volume/8)); }, cfg.fadeMs/9);
     timer = setTimeout(() => { destroy(); opts.onDone?.(); }, cfg.fadeMs); };
@@ -181,17 +187,20 @@ function play(opts = {}) {
       if (!dead) raf = requestAnimationFrame(tick);
     };
     const run = () => { if (!dead && !finished) raf = requestAnimationFrame(tick); };
-    if (!audio || finished) return run();
-    try { await audio.play(); if (dead) audio.pause(); run(); }
-    catch (e) {
-      if (dead || e.name !== "NotAllowedError" || !cfg.askForClick) return run();
-      // browsers refuse sound until the visitor clicks
-      const enter = document.createElement("button"); enter.textContent = "Enter with sound";
-      enter.style.cssText = "display:inline-flex;align-items:center;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:14px 26px;background:transparent;color:#fff;border:1px solid #888;border-radius:4px;cursor:pointer;font:16px system-ui;letter-spacing:normal";
-      enter.onclick = () => { enter.remove(); enterBtn = null; audio.play().catch(() => {}); run(); };
-      enterBtn = enter;
-      root.append(enter); enter.focus({ preventScroll: true });
-    }
+    run();
+    if (!audio || finished) return;
+    audio.play().then(() => { if (dead) audio.pause(); }).catch(e => {
+      if (dead || finished || e.name !== "NotAllowedError") return;
+      // If the browser blocks unmuted autoplay, unlock silently on the first interaction
+      unlockAudio = () => {
+        removeUnlock();
+        if (dead || finished) return;
+        audio.currentTime = Math.max(0, (f - 1) / 24);
+        audio.play().catch(() => {});
+      };
+      window.addEventListener("pointerdown", unlockAudio, { once: true });
+      window.addEventListener("keydown", unlockAudio, { once: true });
+    });
   })().catch(e => { console.error(e); finish(); });
   return destroy;
 }

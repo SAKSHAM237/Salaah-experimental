@@ -7,7 +7,7 @@ const CONFIG = {
   endFrame: 108,            // leaves here (video ran to 120)
   fadeMs: 600,
   background: "#000",
-  light: "255,255,255",     // r,g,b of the travelling light
+  light: "255,220,60",      // r,g,b of the travelling light (warm yellow)
   glowCore: 4,              // Gaussian sigma of the hot centre
   glowHalo: 9,              // radius of the inverse-square halo
   zoomPerFrame: 0.000877,   // camera dolly-out measured from the video

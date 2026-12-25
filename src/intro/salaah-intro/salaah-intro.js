@@ -73,8 +73,33 @@ function play(opts = {}) {
   root.setAttribute("role","dialog"); root.setAttribute("aria-label","ABES, सलाह, The Mentor Community");
   const view = canvas(1,1); view.style.cssText = "width:100%;height:100%;display:block";
   const skip = document.createElement("button"); skip.textContent = "Skip intro";
-  skip.style.cssText = "display:inline-flex;align-items:center;justify-content:center;position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:8px 16px;background:transparent;color:#bbb;border:1px solid #555;border-radius:4px;cursor:pointer;font:14px system-ui;letter-spacing:normal";
-  root.append(view, skip); (opts.parent || document.body).append(root);
+  skip.style.cssText = "display:inline-flex;align-items:center;justify-content:center;position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:8px 16px;background:transparent;color:#bbb;border:1px solid #555;border-radius:4px;cursor:pointer;font:14px system-ui;letter-spacing:normal;opacity:0;pointer-events:none;transition:opacity 300ms ease";
+  const splash = document.createElement("div");
+  splash.style.cssText = `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:${cfg.background};transition:opacity 350ms ease,transform 350ms ease;z-index:2;padding:24px`;
+  const eyebrow = document.createElement("div");
+  eyebrow.textContent = "SALAAH";
+  eyebrow.style.cssText = "font:600 12px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.42em;text-indent:0.42em;color:rgba(255,255,255,0.55);text-transform:uppercase";
+  const enter = document.createElement("button");
+  enter.type = "button";
+  enter.setAttribute("aria-label", "Enter Salaah with sound");
+  enter.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 38px;background:transparent;color:#fff;border:1px solid rgba(188,168,214,0.55);border-radius:999px;cursor:pointer;font:500 14px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.26em;text-indent:0.26em;text-transform:uppercase;box-shadow:0 0 0 rgba(188,168,214,0);transition:background 250ms ease,border-color 250ms ease,box-shadow 250ms ease,transform 200ms ease;outline:none";
+  const enterLabel = document.createElement("span");
+  enterLabel.textContent = "Enter";
+  enterLabel.style.cssText = "transform:none;transition:none";
+  enter.append(enterLabel);
+  enter.onmouseenter = () => { enter.style.background = "rgba(188,168,214,0.12)"; enter.style.borderColor = "#BCA8D6"; enter.style.boxShadow = "0 0 28px rgba(188,168,214,0.28)"; };
+  enter.onmouseleave = () => { enter.style.background = "transparent"; enter.style.borderColor = "rgba(188,168,214,0.55)"; enter.style.boxShadow = "0 0 0 rgba(188,168,214,0)"; enter.style.transform = "scale(1)"; };
+  enter.onmousedown = () => { enter.style.transform = "scale(0.97)"; };
+  enter.onmouseup = () => { enter.style.transform = "scale(1)"; };
+  enter.onfocus = () => { enter.style.borderColor = "#BCA8D6"; enter.style.boxShadow = "0 0 24px rgba(188,168,214,0.25)"; };
+  enter.onblur = () => { enter.style.borderColor = "rgba(188,168,214,0.55)"; enter.style.boxShadow = "0 0 0 rgba(188,168,214,0)"; };
+  const hint = document.createElement("div");
+  hint.textContent = "Best experienced with sound";
+  hint.style.cssText = "font:400 12px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.08em;color:rgba(255,255,255,0.38)";
+  splash.append(eyebrow, enter, hint);
+  root.append(view, skip, splash); (opts.parent || document.body).append(root);
+  if (opts.freeze != null) splash.remove();
+  else enter.focus({ preventScroll: true });
   const prevHtmlOverflow = document.documentElement.style.overflow;
   const prevBodyOverflow = document.body.style.overflow;
   const prevOverscroll = document.documentElement.style.overscrollBehavior;
@@ -93,21 +118,31 @@ function play(opts = {}) {
     document.documentElement.style.overscrollBehavior = prevOverscroll;
   };
   lockScroll();
-  let raf, timer, fade, dead = false, finished = false, unlockAudio = null;
-  const removeUnlock = () => {
-    if (!unlockAudio) return;
-    window.removeEventListener("pointerdown", unlockAudio);
-    window.removeEventListener("keydown", unlockAudio);
-    unlockAudio = null;
-  };
+  let raf, timer, fade, splashTimer, dead = false, finished = false, started = false, ready = false, startFn = null;
   const src = cfg.sound === true ? art.sound : cfg.sound, audio = src ? new Audio(src) : null;
   if (audio) { audio.preload = "auto"; audio.volume = clamp(cfg.volume); audio.defaultPlaybackRate = audio.playbackRate = cfg.speed; }
-  const destroy = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearInterval(fade); removeUnlock(); audio?.pause(); unlockScroll(); root.remove(); };
-  const finish = () => { if (finished) return; finished = true; removeUnlock(); root.style.opacity = 0; root.style.pointerEvents = "none";
+  const destroy = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearTimeout(splashTimer); clearInterval(fade); audio?.pause(); unlockScroll(); root.remove(); };
+  const finish = () => { if (finished) return; finished = true; splash.remove(); root.style.opacity = 0; root.style.pointerEvents = "none";
     resetScroll(); unlockScroll();
     if (audio) fade = setInterval(() => { audio.volume = Math.max(0, Math.min(1, audio.volume - cfg.volume/8)); }, cfg.fadeMs/9);
     timer = setTimeout(() => { destroy(); opts.onDone?.(); }, cfg.fadeMs); };
   skip.onclick = finish;
+  enter.onclick = () => {
+    if (started || dead || finished) return;
+    started = true;
+    // Call audio.play() synchronously inside the user gesture for iOS Safari / mobile Chrome
+    if (audio) {
+      audio.currentTime = 0;
+      audio.play().then(() => { if (dead || finished) audio.pause(); }).catch(() => {});
+    }
+    splash.style.opacity = 0;
+    splash.style.transform = "scale(0.96)";
+    splash.style.pointerEvents = "none";
+    splashTimer = setTimeout(() => splash.remove(), 360);
+    skip.style.opacity = 1;
+    skip.style.pointerEvents = "auto";
+    if (ready && startFn) startFn();
+  };
 
   (async () => {
     const [shield, ink, tag] = await Promise.all([art.shield, art.ink, art.tag].map(x => load(x.src)));
@@ -186,21 +221,15 @@ function play(opts = {}) {
       if (f >= cfg.endFrame) finish();
       if (!dead) raf = requestAnimationFrame(tick);
     };
-    const run = () => { if (!dead && !finished) raf = requestAnimationFrame(tick); };
-    run();
-    if (!audio || finished) return;
-    audio.play().then(() => { if (dead) audio.pause(); }).catch(e => {
-      if (dead || finished || e.name !== "NotAllowedError") return;
-      // If the browser blocks unmuted autoplay, unlock silently on the first interaction
-      unlockAudio = () => {
-        removeUnlock();
-        if (dead || finished) return;
-        audio.currentTime = Math.max(0, (f - 1) / 24);
-        audio.play().catch(() => {});
-      };
-      window.addEventListener("pointerdown", unlockAudio, { once: true });
-      window.addEventListener("keydown", unlockAudio, { once: true });
-    });
+    const run = () => {
+      if (dead || finished) return;
+      last = undefined;
+      if (audio && !audio.paused) audio.currentTime = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    startFn = run;
+    ready = true;
+    if (started) run();
   })().catch(e => { console.error(e); finish(); });
   return destroy;
 }

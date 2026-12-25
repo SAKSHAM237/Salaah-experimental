@@ -13,8 +13,11 @@ import SalaahIntro from '../intro/salaah-intro/SalaahIntro.jsx';
 
 
 
+let hasPlayedIntro = false;
+
 const Home = () => {
 
+  const [isReturnVisit] = useState(() => hasPlayedIntro);
   const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
@@ -29,10 +32,22 @@ const Home = () => {
       window.history.scrollRestoration = prevRestoration;
     };
   }, []);
+
+  const handleIntroDone = () => {
+    hasPlayedIntro = true;
+    setShowIntro(false);
+  };
   
   return (
     <>
-      {showIntro && <SalaahIntro onDone={() => setShowIntro(false)} />}
+      {showIntro && (
+        <SalaahIntro
+          onDone={handleIntroDone}
+          speed={isReturnVisit ? 1.5 : 1}
+          sound={!isReturnVisit}
+          skipSplash={isReturnVisit}
+        />
+      )}
       <Navbar />    
       <Hero />
       <About />

@@ -14,6 +14,7 @@ const CONFIG = {
   sound: true,              // true = music from the video, false = silent, or a URL
   volume: 1,                // 0 to 1
   askForClick: false,       // never show a prompt button; play sound automatically
+  skipSplash: false,        // true = skip ENTER splash and play immediately
   tagline: null,            // null = original lettering, or "Your own text"
 };
 // [frame, x, y] keyframes, tracked from the video
@@ -73,7 +74,7 @@ function play(opts = {}) {
   root.setAttribute("role","dialog"); root.setAttribute("aria-label","ABES, सलाह, The Mentor Community");
   const view = canvas(1,1); view.style.cssText = "width:100%;height:100%;display:block";
   const skip = document.createElement("button"); skip.textContent = "Skip intro";
-  skip.style.cssText = "display:inline-flex;align-items:center;justify-content:center;position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:8px 16px;background:transparent;color:#bbb;border:1px solid #555;border-radius:4px;cursor:pointer;font:14px system-ui;letter-spacing:normal;opacity:0;pointer-events:none;transition:opacity 300ms ease";
+  skip.style.cssText = `display:inline-flex;align-items:center;justify-content:center;position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:8px 16px;background:transparent;color:#bbb;border:1px solid #555;border-radius:4px;cursor:pointer;font:14px system-ui;letter-spacing:normal;opacity:${cfg.skipSplash ? 1 : 0};pointer-events:${cfg.skipSplash ? "auto" : "none"};transition:opacity 300ms ease`;
   const splash = document.createElement("div");
   splash.style.cssText = `position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:${cfg.background};transition:opacity 350ms ease,transform 350ms ease;z-index:2;padding:24px`;
   const eyebrow = document.createElement("div");
@@ -98,7 +99,7 @@ function play(opts = {}) {
   hint.style.cssText = "font:400 12px/1 'Poppins',system-ui,sans-serif;letter-spacing:0.08em;color:rgba(255,255,255,0.38)";
   splash.append(eyebrow, enter, hint);
   root.append(view, skip, splash); (opts.parent || document.body).append(root);
-  if (opts.freeze != null) splash.remove();
+  if (opts.freeze != null || cfg.skipSplash) splash.remove();
   else enter.focus({ preventScroll: true });
   const prevHtmlOverflow = document.documentElement.style.overflow;
   const prevBodyOverflow = document.body.style.overflow;
@@ -118,7 +119,7 @@ function play(opts = {}) {
     document.documentElement.style.overscrollBehavior = prevOverscroll;
   };
   lockScroll();
-  let raf, timer, fade, splashTimer, dead = false, finished = false, started = false, ready = false, startFn = null;
+  let raf, timer, fade, splashTimer, dead = false, finished = false, started = Boolean(cfg.skipSplash), ready = false, startFn = null;
   const src = cfg.sound === true ? art.sound : cfg.sound, audio = src ? new Audio(src) : null;
   if (audio) { audio.preload = "auto"; audio.volume = clamp(cfg.volume); audio.defaultPlaybackRate = audio.playbackRate = cfg.speed; }
   const destroy = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); clearTimeout(splashTimer); clearInterval(fade); audio?.pause(); unlockScroll(); root.remove(); };

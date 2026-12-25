@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Navbar from '../components/Navbar.jsx';
 import Hero from '../components/Hero';
 import Footer from '../components/Footer';
@@ -9,26 +9,18 @@ import Info from '../components/Info';
 import Team from '../components/Team';
 import HomeLast from '../components/HomeLast.jsx';
 import Marquee from '../components/Marquee.jsx';
-import Loader from '../components/Loader.jsx';
+import SalaahIntro from '../intro/salaah-intro/SalaahIntro.jsx';
 
 
 
 const Home = () => {
 
-  const [loading, setLoading] = useState(false);
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 3000);
-  }, []);
+  const [showIntro, setShowIntro] = useState(true);
   
   return (
     <>
-      
-    {loading ? (<Loader />) : 
-    (<>    
-    <Navbar />    
+      {showIntro && <SalaahIntro onDone={() => setShowIntro(false)} />}
+      <Navbar />    
       <Hero />
       <About />
       {/* <Marquee /> */}
@@ -37,8 +29,8 @@ const Home = () => {
       <Benefits />
       <Info />
       <HomeLast />
-      <Footer /></>)}
-        </>
+      <Footer />
+    </>
   )
 }
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from './pages/Home.js';
 import MasonryGallery from './pages/MasonryGallery';
@@ -13,11 +14,28 @@ import Hackathon from "./components/hackathon/Hackathon"
 import Hackathon_Page from "./components/hackathon/Hackathon_Page"
 import Updates from "./components/Updates.js";
 import Events from "./pages/Events/Events.jsx";
+import SalaahIntro from "./intro/salaah-intro/SalaahIntro.jsx";
 
 
 function App() {
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    const prevRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    return () => {
+      window.history.scrollRestoration = prevRestoration;
+    };
+  }, []);
+
   return (
     <div className="App">
+      {showIntro && <SalaahIntro onDone={() => setShowIntro(false)} />}
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<Home />} />
